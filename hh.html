@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1,viewport-fit=cover'><meta name='robots' content='noindex,nofollow'><title>HH</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:Segoe UI,Arial,sans-serif;background:#f4f5f7;color:#222;font-size:13px;overflow:hidden}
+header{padding:10px 16px;background:#1f2a44;color:#fff;flex:none;display:flex;align-items:center;justify-content:space-between}h1{margin:0;font-size:18px}
+.logo{height:38px;width:auto;background:#fff;border-radius:6px;padding:3px;flex:none}
+.wrap{flex:1;min-height:0;overflow:auto;background:#fff;padding:14px 16px}
+.sub{color:#556;font-size:12px;margin-bottom:8px}
+#leg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.lg{display:flex;align-items:center;gap:6px;border:1px solid #d5d9e2;background:#e9edf5;border-radius:16px;padding:5px 10px;font-size:12px;color:#1f2a44;cursor:pointer}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}.lg.off{opacity:.4;text-decoration:line-through}
+#box{position:relative}.ax{font-size:10px;fill:#667}
+#tip{position:absolute;display:none;pointer-events:none;background:#fff;border:1px solid #c9cfdc;border-radius:8px;padding:8px 10px;box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:12px;min-width:170px;z-index:5}
+#tip b{display:block;color:#1f2a44;margin-bottom:4px}#tip div{display:flex;justify-content:space-between;gap:12px}
+.bar0{flex:none;padding:6px 16px;background:#fff;border-top:1px solid #ddd;font-size:11px;color:#667}
+.back{position:fixed;right:14px;bottom:44px;width:38px;height:38px;border-radius:50%;background:#1f2a44;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:50;text-decoration:none}
+@media (max-width:700px){header{padding:8px 12px}h1{font-size:15px}.logo{height:32px}.wrap{padding:10px}}
+</style></head><body>
+<header><h1>HH - Tipos de manutenção</h1><img class='logo' id='lg' alt='Santa Massa' style='display:none'></header>
+<div class='wrap'><div class='sub' id='sub'></div><div id='leg'></div><div id='box'><div id='sv'></div><div id='tip'></div></div></div>
+<div class='bar0'>PPCM - Controle de manutenção</div>
+<a class='back' href='index.html' title='Voltar à HOME' aria-label='Voltar à HOME'><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M19 12H5M12 5l-7 7 7 7'/></svg></a>
+<script>
+const MM='12',ANO='2026',DIAS=31,YM=55;
+const S=[{k:'C',n:'Corretiva',c:'#e0141e',m:1},{k:'P',n:'Preventiva',c:'#00a03c',m:1},{k:'M',n:'Melhoria',c:'#1070ff',m:1},{k:'I',n:'Inspeção',c:'#10c8f0',m:1},{k:'CP',n:'Corretiva Programada',c:'#f5b800'},{k:'O',n:'Outros',c:'#707880'}];
+const D={
+1:{C:34.33,P:31.21,M:22.49,I:11.97},
+2:{C:39.54,P:20.33,M:33.49,I:6.64},
+3:{C:30.59,P:31.67,M:27.09,I:9.84,O:0.81},
+4:{C:40.24,P:26.67,M:22.67,I:7.92,CP:2.5},
+5:{C:48.17,P:27.13,M:17.26,I:5.74,CP:1.7},
+6:{C:40.59,P:23.49,M:26.59,I:7.47,O:0.98,CP:0.88},
+7:{C:39.83,P:26.92,M:18.01,I:15.04,O:0.2},
+8:{C:36.58,P:26.26,M:27.41,I:9.38,CP:0.37},
+9:{C:28.69,P:35.57,M:29.05,I:6.69},
+10:{C:31.08,P:33.95,M:23.6,I:10.58,CP:0.79},
+11:{C:27.84,P:48.3,M:17.94,I:1.03,CP:4.89},
+12:{C:3.87,P:45.06,M:43.44,I:7.63},
+13:{C:30.46,P:25.88,M:20.88,I:15.65,CP:7.13}
+};
+const $=id=>document.getElementById(id),hid=new Set(),days=Object.keys(D).map(Number).sort((a,b)=>a-b);
+const fmt=v=>v.toFixed(2).replace('.',',')+'%',pad=d=>String(d).padStart(2,'0');
+$('sub').textContent='Distribuição percentual por tipo de manutenção - '+MM+'/'+ANO+' - dados lançados de 01/'+MM+' a '+pad(days[days.length-1])+'/'+MM+' (fonte: bd_HorasHomen, Notion PPCM)';
+function leg(){$('leg').innerHTML=S.map(s=>`<button class='lg${hid.has(s.k)?' off':''}' data-k='${s.k}'><i style='background:${s.c}'></i>${s.n}</button>`).join('');document.querySelectorAll('.lg').forEach(b=>b.onclick=()=>{hid.has(b.dataset.k)?hid.delete(b.dataset.k):hid.add(b.dataset.k);leg();draw()})}
+function draw(){
+const sv=$('sv'),W=Math.max(320,$('box').clientWidth),H=Math.max(300,Math.min(540,innerHeight-240));
+const l=44,r=12,t=16,b=W<1100?50:34,pw=W-l-r,ph=H-t-b,X=d=>l+(d-.5)*pw/DIAS,Y=v=>t+(1-v/YM)*ph;
+let o=`<svg width='${W}' height='${H}'>`;
+for(let v=0;v<=50;v+=10)o+=`<line x1='${l}' x2='${W-r}' y1='${Y(v)}' y2='${Y(v)}' stroke='#e3e6ec'/><text class='ax' x='${l-6}' y='${Y(v)+4}' text-anchor='end'>${v}%</text>`;
+for(let d=1;d<=DIAS;d++){const lb=pad(d)+'/'+MM,x=X(d);o+=`<line x1='${x}' x2='${x}' y1='${t}' y2='${H-b}' stroke='#f0f2f6'/>`;o+=W<1100?`<text class='ax' transform='translate(${x+3},${H-b+8}) rotate(-60)' text-anchor='end'>${lb}</text>`:`<text class='ax' x='${x}' y='${H-b+14}' text-anchor='middle'>${lb}</text>`}
+o+=`<line x1='${l}' x2='${W-r}' y1='${H-b}' y2='${H-b}' stroke='#aab'/>`;
+S.forEach(s=>{if(hid.has(s.k))return;const p=days.map(d=>[X(d),Y(D[d][s.k]||0),D[d][s.k]||0]);
+o+=`<polyline fill='none' stroke='${s.c}' stroke-width='2.2' stroke-linejoin='round' points='${p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}'/>`;
+p.forEach(q=>{o+=`<circle cx='${q[0]}' cy='${q[1]}' r='3.4' fill='${s.c}'/>`;if(W>=1100&&s.m)o+=`<text x='${q[0]}' y='${q[1]-7}' text-anchor='middle' font-size='9' fill='${s.c}'>${q[2].toFixed(1)}</text>`})});
+o+=`<line id='gl' y1='${t}' y2='${H-b}' stroke='#8a94a8' stroke-dasharray='3 3' style='display:none'/></svg>`;
+sv.innerHTML=o;const gl=sv.querySelector('#gl'),tip=$('tip');
+sv.onpointerleave=()=>{gl.style.display='none';tip.style.display='none'};
+sv.onpointermove=e=>{const px=e.clientX-sv.getBoundingClientRect().left,d=Math.round((px-l)*DIAS/pw+.5);if(!D[d]){sv.onpointerleave();return}
+gl.setAttribute('x1',X(d));gl.setAttribute('x2',X(d));gl.style.display='';
+const rows=S.filter(s=>!hid.has(s.k)&&D[d][s.k]).sort((a,b)=>D[d][b.k]-D[d][a.k]);
+tip.innerHTML=`<b>${pad(d)}/${MM}</b>`+rows.map(s=>`<div><span style='color:${s.c}'>&#9679; ${s.n}</span><span>${fmt(D[d][s.k])}</span></div>`).join('');
+tip.style.display='block';tip.style.left=Math.min(Math.max(0,px+14),W-190)+'px';tip.style.top='20px'}}
+leg();draw();window.addEventListener('resize',draw);
+fetch('index.html').then(r=>r.text()).then(t=>{const m=t.match(/class=.logo.[^>]*src=.([^'"]+)/);if(m){const i=$('lg');i.src=m[1];i.style.display='block'}}).catch(()=>{});
+</script></body></html>
