@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Gantt 2027 - Utilidades</title>
+<style>
+:root{--nm:250px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:Segoe UI,Arial,sans-serif;background:#1c2738;color:#e6edf6;font-size:13px;overflow:hidden}
+header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}h1{margin:0;font-size:18px;letter-spacing:.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{height:38px;width:auto;background:#fff;border-radius:6px;padding:3px;flex:none}
+.bar0{flex:none;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;padding:8px 16px;background:#162030;border-bottom:1px solid #2c3b54;font-size:12px;color:#c3cfe0}
+.bar0 i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.bar0 .r{margin-left:auto;display:flex;align-items:center;gap:8px}.bar0 input{width:110px;accent-color:#22c7d6}
+button.x{padding:6px 12px;min-height:32px;border:1px solid #33455f;background:#243247;color:#e6edf6;border-radius:6px;cursor:pointer;font-family:inherit}button.x:hover{border-color:#22c7d6}
+.wrap{flex:1;min-height:0;overflow:auto;background:#1c2738;-webkit-overflow-scrolling:touch}.g{min-width:max-content}
+.row{display:flex;height:34px;border-bottom:1px solid #2c3b54}.row.l{height:36px;background:#243247}.row.hd,.row.hd2{height:28px;border-bottom:0}
+.hd{position:sticky;top:0;z-index:6;background:#162030}.hd2{position:sticky;top:28px;z-index:6;background:#162030}
+.nm{position:sticky;left:0;z-index:4;width:var(--nm);min-width:var(--nm);background:#1c2738;border-right:1px solid #33455f;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.l .nm{background:#243247;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 10px}
+.row.sub .nm{padding-left:30px;font-size:12px;color:#c3cfe0;background:#202d42}
+.hd .nm,.hd2 .nm{background:#162030;color:#8ea2bf;font-weight:600;padding:6px 10px}
+.tg{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border:1px solid #5b6e8a;border-radius:6px;background:#2b3c55;color:#e6edf6;font-size:12px}
+.row.l:hover .tg{background:#22c7d6;color:#0f1a2a;border-color:#22c7d6}
+.tl{position:relative;flex:none}
+.mo{position:absolute;top:0;height:28px;border-left:1px solid #33455f;padding:6px 6px;font-weight:600;color:#e6edf6;background:#162030}
+.wk{position:absolute;top:0;height:28px;border-left:1px solid #2c3b54;font-size:10px;color:#8ea2bf;padding:8px 2px;background:#1a2638;overflow:hidden}
+.bd{position:relative}
+.fl{position:absolute;top:0;bottom:0;left:var(--nm);z-index:1;pointer-events:none}
+.fo{position:absolute;top:0;bottom:0;background:rgba(142,162,191,.12)}
+.fe{position:absolute;top:0;bottom:0;background:rgba(220,60,60,.25);border-left:1px solid rgba(220,60,60,.6);pointer-events:auto}
+.tip{position:fixed;display:none;background:#162030;border:1px solid #22c7d6;color:#e6edf6;padding:7px 10px;border-radius:6px;font-size:12px;pointer-events:none;z-index:20;max-width:80vw}
+.back{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#22c7d6;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.45);z-index:50;text-decoration:none}
+@media (max-width:700px){:root{--nm:130px}header{padding:8px 12px}h1{font-size:15px}.logo{height:32px}.bar0{padding:6px 10px}.bar0 .r{width:100%;justify-content:space-between;margin-left:0}.bar0 input{flex:1;width:auto}.row.sub .nm{padding-left:14px}}
+</style></head><body>
+<header><h1>Gantt 2027 - Utilidades</h1><img class="logo" id="lg" alt="Santa Massa" style="display:none"></header>
+<div class="bar0"><span><i style="background:rgba(142,162,191,.3)"></i>Folga dom+seg</span><span><i style="background:rgba(220,60,60,.45)"></i>Feriado</span><span>Manutenções ainda não lançadas</span>
+<span class="r"><label>Zoom <input type="range" id="z" min="3" max="18" value="6"></label> <button class="x" id="x">Recolher tudo</button></span></div>
+<div class="wrap"><div class="g" id="g"></div></div>
+<div class="tip" id="t"></div>
+<a class="back" href="index.html" title="Voltar à HOME" aria-label="Voltar à HOME"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0f1a2a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></a>
+<script>
+const D0=Date.UTC(2027,0,1),DAY=864e5,$=id=>document.getElementById(id);
+const HOL={"2027-01-01":"Confraternização Universal","2027-02-08":"Carnaval (ponto facultativo)","2027-03-26":"Sexta-feira Santa","2027-04-21":"Tiradentes","2027-05-01":"Dia do Trabalho","2027-05-27":"Corpus Christi (ponto facultativo)","2027-07-09":"Revolução Constitucionalista (SP)","2027-09-07":"Independência do Brasil","2027-10-12":"Nossa Senhora Aparecida","2027-11-02":"Finados","2027-11-15":"Proclamação da República","2027-11-20":"Consciência Negra","2027-12-25":"Natal"};
+const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const N=64,A=[];for(let i=1;i<=N;i++)A.push("CNT"+String(i).padStart(3,"0")+" · Container "+String(i).padStart(2,"0"));
+let open=true;
+const di=s=>Math.round((Date.parse(s+"T00:00:00Z")-D0)/DAY),pad=n=>String(n).padStart(2,"0");
+function draw(){const w=+$("z").value,W=365*w;
+let h='<div class="row hd"><div class="nm">Grupo / Ativo</div><div class="tl" style="width:'+W+'px">';
+for(let m=0;m<12;m++){const a=di("2027-"+pad(m+1)+"-01"),b=m<11?di("2027-"+pad(m+2)+"-01"):365;h+='<div class="mo" style="left:'+a*w+'px;width:'+(b-a)*w+'px">'+MES[m]+'</div>'}
+h+='</div></div><div class="row hd2"><div class="nm">Semana</div><div class="tl" style="width:'+W+'px">';
+for(let i=4;i<365;i+=7){const dt=new Date(D0+i*DAY);h+='<div class="wk" style="left:'+i*w+'px;width:'+7*w+'px">'+(w>=8?pad(dt.getUTCDate())+"/"+pad(dt.getUTCMonth()+1):"")+'</div>'}
+h+='</div></div><div class="bd"><div class="fl" style="width:'+W+'px">';
+for(let i=0;i<365;i++){const d=new Date(D0+i*DAY).getUTCDay();if(d==0||d==1)h+='<div class="fo" style="left:'+i*w+'px;width:'+w+'px"></div>'}
+Object.keys(HOL).forEach(k=>{h+='<div class="fe" data-t="'+HOL[k]+' ('+pad(+k.slice(8))+"/"+k.slice(5,7)+')" style="left:'+di(k)*w+'px;width:'+w+'px"></div>'});
+h+='</div><div class="row l" id="gr"><div class="nm"><span class="tg">'+(open?"▾":"▸")+'</span><span>Containers ('+N+')</span></div><div class="tl" style="width:'+W+'px"></div></div>';
+if(open)A.forEach(n=>{h+='<div class="row sub"><div class="nm">'+n+'</div><div class="tl" style="width:'+W+'px"></div></div>'});
+h+='</div>';$("g").innerHTML=h;$("gr").onclick=tog}
+function tog(){open=!open;$("x").textContent=open?"Recolher tudo":"Expandir tudo";draw()}
+$("z").oninput=draw;$("x").onclick=tog;
+const T=$("t");document.addEventListener("click",e=>{const el=e.target.closest("[data-t]");if(el){T.textContent=el.dataset.t;T.style.display="block";const r=T.getBoundingClientRect();T.style.left=Math.max(6,Math.min(e.clientX+12,innerWidth-r.width-6))+"px";T.style.top=Math.max(6,Math.min(e.clientY+12,innerHeight-r.height-6))+"px"}else T.style.display="none"});
+draw();
+fetch("https://raw.githubusercontent.com/PauloSantoz/gantt-ppcm/8666de68fc0dbb001f6c3c4d9b61716667d7dfc6/index.html").then(r=>r.text()).then(t=>{const i=new DOMParser().parseFromString(t,"text/html").querySelector("img.logo");if(i&&i.getAttribute("src")){const g=$("lg");g.src=i.getAttribute("src");g.style.display="block"}}).catch(()=>{});
+</script></body></html>
