@@ -32,7 +32,7 @@ header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;colo
 @media (max-width:500px){.sub{font-size:10px}.lg{font-size:11px;padding:6px 9px}}
 @media (max-height:500px) and (orientation:landscape){header{padding:5px 12px}.logo{height:28px}h1{font-size:14px}.bar0{display:none}.back{bottom:12px;width:34px;height:34px}.sub{margin-bottom:4px}.top{margin-bottom:6px}}
 </style></head><body>
-<header><h1>Escala de turnos</h1><img class='logo' id='lg' alt='Santa Massa' style='display:none'></header>
+<header><h1>Escala de turnos</h1><img class='logo' id='lg' alt='Santa Massa' src='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAA0ACkDASIAAhEBAxEB/8QAGgAAAgMBAQAAAAAAAAAAAAAAAwUAAgQBBv/EADEQAAICAQIEAwUFBAQAAAAAAAECAwQRAAUSEyExBkFTFDJRcZIVIiMzQmFygVKRsf/EABoBAAEFAQAAAAAAAAAAAAAAAAABAgMEBQf/xAAoEQABAwMCBQQDAAAAAAAAAAABAAIRAwQhBRIxUWGBoRQiI0Fx0eH/2gAMAwEAAhEDEQA/AE0tifmv+NJ7x/WdV9pn9aT6zqsv5z/yOqayCSuitY2BhF9pn9aT6zqe0z+tJ9Z1anWe3YWFCATk5PljVORNzeUI2ZznAUZJ+Wm7sxKT45jC77TP60n1nTPnTerJ9Z0qlikhfgmjZG+DDB0y1IwqtctbggJbL+c/8jqmmm27X9pT2iZxEkALuApdyM/pUd9F+x69nbrl2hYlda2MLKgUv5sQAT2GDo2OOVIbqkw7SeXngsW1z8i8jheLII748tNqcxsQtygFsPGuAp6lOJsgf3jWXa9pZ7G2TWUD1bsjIACQemR11oh2nbJKVeZbdxpJ5hAgESjD9P37ddRuty/Kz9QFGu11MuIkRI7/AKQt4ym3xR2M87mZjVveVcdfkM40HQN5ott25S1jJzFGGST/ADU9jo+nU2Fkgpbe3bb21Omx24RxK7t0UaWpZZrNqnKjZikihLdcnOdO5N8qJYgaGgXDTMbDSRFcgqEZgB0yRk466Y+N9+sbHY2iSBn5bTs9hEGS0SgcX/c6RnxNvsm021lnir3jdieHjKqqRPGZVQn5KR1+ONX20S0QCsWrqbartz2ef5K1RbhVpSVKcjSWK1VS6PEh+7KHYjy7FTg6wULsUEe1iWKbNaxJNKBGfPHDj/WnO6bzfsCjuCXJqew2oAz2asau8TnyckHhXyyB376DJf3GlfkTed2tQwxqZKJhROVbRVyAz4JLnHUdM+WlNE801uosAPs49fz06pLuUq7htVaQV1gsV3aLlIrdYz95T1z2OR/eq8qT03+k69P4Qu7husEItborz0Dw2UjwwmDgMjEj9jj5qdev/vTfTyZlSjV4btDMZ++fZYb20Ur92rbtR8x6yyKik5UhxhgR2PTWSXw5t0++ndJY2eUKh5ZIMeVDKDw47gMdTU1ZWMkm2+HorT7hXO47jFUFqaD2aKYLGY/e4cY6DLN2x0Ot8ng+hZ461q5uE9RTxR1nnzHGSCBw9M9M9OvTU1NCEavUgoeLo0posMc23kPGgAU8DgKcfEBiNP8AU1NCF//Z'></header>
 <div class='wrap'>
 <div class='sub'>Folgas e feriados 2027 - folgas conforme o tipo de manutenção (fonte: bd_folgasferiados2027, Notion PPCM)</div>
 <div class='top' id='top'></div>
@@ -66,5 +66,4 @@ c.appendChild(e)}
 box.appendChild(c);g.appendChild(box)}}
 addEventListener('pointerdown',e=>{if(!e.target.classList.contains('d'))tip.style.display='none'});
 topo();draw();
-fetch('index.html').then(r=>r.text()).then(t=>{const m=t.match(/class=.logo.[^>]*src=.([^'"]+)/);if(m){const i=$('lg');i.src=m[1];i.style.display='block'}}).catch(()=>{});
 </script></body></html>
