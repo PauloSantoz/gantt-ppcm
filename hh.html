@@ -46,13 +46,13 @@ header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;colo
 <div class='wrap'>
 <div class='setor' id='setor-2'><div class='tag'>SETOR 2 - Descrição</div><div class='sub' id='sub'></div></div>
 <div class='setor' id='setor-3'><div class='tag'>SETOR 3 - Legenda do gráfico</div><div id='leg'></div></div>
-<div class='setor' id='setor-4'><div class='tag'>SETOR 4 - Gráfico de linhas (%)</div><div id='box'><div id='sv'></div><div id='tip'></div></div></div>
+<div class='setor' id='setor-4'><div class='tag'>SETOR 4 - Gráfico de linhas (%) - últimos 7 dias</div><div id='box'><div id='sv'></div><div id='tip'></div></div></div>
 <div class='setor' id='setor-5'><div class='tag'>SETOR 5 - Pizza Corretiva x Demais (horas)</div><div id='pz'><div id='pzL'><div class='ss' data-cod='5.1'><svg id='pzs' viewBox='0 0 200 200'></svg></div><div class='ss' id='pzg' data-cod='5.2'></div></div><div class='ss' id='pzh' data-cod='5.3'></div></div></div>
 </div>
 <div class='bar0 setor' id='setor-6'>PPCM - Controle de manutenção</div>
 <a class='back setor' id='setor-7' href='index.html' title='Voltar à HOME' aria-label='Voltar à HOME'><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#0f1a2a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M19 12H5M12 5l-7 7 7 7'/></svg></a>
 <script>
-const MM='12',ANO='2026',DIAS=31,YM=55;
+const MM='12',ANO='2026',YM=55;
 const S=[{k:'C',n:'Corretiva',c:'#e0141e',m:1},{k:'P',n:'Preventiva',c:'#00a03c',m:1},{k:'M',n:'Melhoria',c:'#1070ff',m:1},{k:'I',n:'Inspeção',c:'#10c8f0',m:1},{k:'CP',n:'Corretiva Programada',c:'#f5b800'},{k:'O',n:'Outros',c:'#98a2b3'}];
 const D={
 1:{C:34.33,P:31.21,M:22.49,I:11.97},
@@ -73,7 +73,7 @@ const D={
 };
 /* Horas por dia [Corretiva h, Total h] - fonte bd_HorasHomen. Dia 07 sem Total no Notion: total estimado */
 const H={1:[95.15,277.15],2:[105.77,267.48],3:[79.33,259.35],4:[102.88,255.68],5:[91,237.73],6:[98.32,204.07],7:[91,224.17],8:[85.6,214.9],9:[88.17,240.97],10:[75.67,263.7],11:[76.07,244.73],12:[35.95,129.12],13:[3.02,82.83],14:[94.5,251.43],15:[78.12,212.45]};
-const $=id=>document.getElementById(id),hid=new Set(),days=Object.keys(D).map(Number).sort((a,b)=>a-b);
+const $=id=>document.getElementById(id),hid=new Set(),days=Object.keys(D).map(Number).sort((a,b)=>a-b),vis=days.slice(-7),N=vis.length;
 if(/setores/.test(location.search))document.body.classList.add('mostrar');
 const fmt=v=>v.toFixed(2).replace('.',',')+'%',pad=d=>String(d).padStart(2,'0');
 const fh=v=>{let h=Math.floor(v),m=Math.round((v-h)*60);if(m===60){h++;m=0}return h.toLocaleString('pt-BR')+'<small>h '+m+'min</small>'};
@@ -81,7 +81,7 @@ const IC={c:`<path d='M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4
 const kc=(nome,ic,cor,bg,h,pct)=>`<div class='kc' style='--c:${cor};--bg:${bg};--w:${pct.toFixed(2)}%'><div class='kt'><div class='kn'><span class='ki'><svg viewBox='0 0 24 24'>${IC[ic]}</svg></span>${nome}</div><div class='kh'>${fh(h)}</div></div><div class='kb'><span>Do total</span><b>${fmt(pct)}</b></div><div class='kbar'><i></i></div></div>`;
 let lw=0;
 const ult=pad(days[days.length-1]);
-$('sub').textContent='Distribuição percentual por tipo de manutenção - '+MM+'/'+ANO+' - dados lançados de 01/'+MM+' a '+ult+'/'+MM+' (fonte: bd_HorasHomen, Notion PPCM)';
+$('sub').textContent='Distribuição percentual por tipo de manutenção - últimos '+N+' dias ('+pad(vis[0])+'/'+MM+' a '+ult+'/'+MM+'/'+ANO+') (fonte: bd_HorasHomen, Notion PPCM)';
 function pizza(){
 let c=0,t=0;days.forEach(d=>{if(H[d]){c+=H[d][0];t+=H[d][1]}});
 const o=t-c,pc=c/t*100,po=100-pc,R=92,CX=100,CY=100,a=pc/100*2*Math.PI;
@@ -97,19 +97,18 @@ function leg(){$('leg').innerHTML=S.map(s=>`<button class='lg${hid.has(s.k)?' of
 function draw(){
 const sv=$('sv'),box=$('box'),W=Math.max(300,box.clientWidth-8);lw=box.clientWidth;
 const avail=innerHeight-box.getBoundingClientRect().top-(innerHeight<500?24:52),H0=Math.round(Math.min(560,Math.max(avail,W<500?300:240)));
-const nar=W<500,l=nar?34:44,r=nar?8:12,t=16,b=W<1100?50:34,pw=W-l-r,ph=H0-t-b,X=d=>l+(d-.5)*pw/DIAS,Y=v=>t+(1-v/YM)*ph;
-const st=W<420?4:W<620?3:W<900?2:1;
+const nar=W<500,l=nar?34:44,r=nar?8:12,t=16,b=nar?50:34,pw=W-l-r,ph=H0-t-b,X=i=>l+(i+.5)*pw/N,Y=v=>t+(1-v/YM)*ph;
 let o=`<svg width='${W}' height='${H0}' viewBox='0 0 ${W} ${H0}'>`;
 for(let v=0;v<=50;v+=10)o+=`<line x1='${l}' x2='${W-r}' y1='${Y(v)}' y2='${Y(v)}' stroke='#33455f'/><text class='ax' x='${l-5}' y='${Y(v)+4}' text-anchor='end'>${v}%</text>`;
-for(let d=1;d<=DIAS;d++){const lb=pad(d)+'/'+MM,x=X(d);o+=`<line x1='${x}' x2='${x}' y1='${t}' y2='${H0-b}' stroke='#2b3b54'/>`;if((d-1)%st)continue;o+=W<1100?`<text class='ax' transform='translate(${x+3},${H0-b+8}) rotate(-60)' text-anchor='end'>${lb}</text>`:`<text class='ax' x='${x}' y='${H0-b+14}' text-anchor='middle'>${lb}</text>`}
+vis.forEach((d,i)=>{const lb=pad(d)+'/'+MM,x=X(i);o+=`<line x1='${x}' x2='${x}' y1='${t}' y2='${H0-b}' stroke='#2b3b54'/>`;o+=nar?`<text class='ax' transform='translate(${x+3},${H0-b+8}) rotate(-60)' text-anchor='end'>${lb}</text>`:`<text class='ax' x='${x}' y='${H0-b+14}' text-anchor='middle'>${lb}</text>`});
 o+=`<line x1='${l}' x2='${W-r}' y1='${H0-b}' y2='${H0-b}' stroke='#5b6e8a'/>`;
-S.forEach(s=>{if(hid.has(s.k))return;const p=days.map(d=>[X(d),Y(D[d][s.k]||0),D[d][s.k]||0]);
+S.forEach(s=>{if(hid.has(s.k))return;const p=vis.map((d,i)=>[X(i),Y(D[d][s.k]||0),D[d][s.k]||0]);
 o+=`<polyline fill='none' stroke='${s.c}' stroke-width='${nar?1.8:2.2}' stroke-linejoin='round' points='${p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}'/>`;
-p.forEach(q=>{o+=`<circle cx='${q[0]}' cy='${q[1]}' r='${nar?2.6:3.4}' fill='${s.c}'/>`;if(W>=1100&&s.m)o+=`<text x='${q[0]}' y='${q[1]-7}' text-anchor='middle' font-size='9' fill='${s.c}'>${q[2].toFixed(1)}</text>`})});
+p.forEach(q=>{o+=`<circle cx='${q[0]}' cy='${q[1]}' r='${nar?2.8:3.6}' fill='${s.c}'/>`;if(W>=600&&s.m)o+=`<text x='${q[0]}' y='${q[1]-8}' text-anchor='middle' font-size='10' fill='${s.c}'>${q[2].toFixed(1)}</text>`})});
 o+=`<line id='gl' y1='${t}' y2='${H0-b}' stroke='#22c7d6' stroke-dasharray='3 3' style='display:none'/></svg>`;
 sv.innerHTML=o;const gl=sv.querySelector('#gl'),tip=$('tip');
-const show=e=>{const px=e.clientX-sv.getBoundingClientRect().left,d=Math.round((px-l)*DIAS/pw+.5);if(!D[d]){hide();return}
-gl.setAttribute('x1',X(d));gl.setAttribute('x2',X(d));gl.style.display='';
+const show=e=>{const px=e.clientX-sv.getBoundingClientRect().left,i=Math.floor((px-l)/(pw/N)),d=vis[i];if(i<0||!d){hide();return}
+gl.setAttribute('x1',X(i));gl.setAttribute('x2',X(i));gl.style.display='';
 const rows=S.filter(s=>!hid.has(s.k)&&D[d][s.k]).sort((a,b)=>D[d][b.k]-D[d][a.k]);
 tip.innerHTML=`<b>${pad(d)}/${MM}</b>`+rows.map(s=>`<div><span style='color:${s.c}'>&#9679; ${s.n}</span><span>${fmt(D[d][s.k])}</span></div>`).join('');
 tip.style.display='block';const tw=tip.offsetWidth||180;tip.style.left=(px+14+tw>W?Math.max(0,px-tw-14):px+14)+'px';tip.style.top='20px'};
