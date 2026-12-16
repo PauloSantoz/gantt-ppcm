@@ -24,12 +24,14 @@ button.x{padding:6px 12px;min-height:32px;border:1px solid #33455f;background:#2
 .fl{position:absolute;top:0;bottom:0;left:var(--nm);z-index:1;pointer-events:none}
 .fo{position:absolute;top:0;bottom:0;background:rgba(142,162,191,.12)}
 .fe{position:absolute;top:0;bottom:0;background:rgba(220,60,60,.25);border-left:1px solid rgba(220,60,60,.6);pointer-events:auto}
+.pt{position:absolute;top:50%;height:16px;margin-top:-8px;background:#37b24d;border-radius:3px;z-index:3;cursor:pointer}
+.lb{position:absolute;top:50%;margin-top:-7px;font-size:11px;color:#37b24d;z-index:3;white-space:nowrap;pointer-events:none}
 .tip{position:fixed;display:none;background:#162030;border:1px solid #22c7d6;color:#e6edf6;padding:7px 10px;border-radius:6px;font-size:12px;pointer-events:none;z-index:20;max-width:80vw}
 .back{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#22c7d6;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.45);z-index:50;text-decoration:none}
 @media (max-width:700px){:root{--nm:130px}header{padding:8px 12px}h1{font-size:15px}.bar0{padding:6px 10px}.bar0 .r{width:100%;justify-content:space-between;margin-left:0}.bar0 input{flex:1;width:auto}.row.sub .nm{padding-left:14px}}
 </style></head><body>
 <header><h1>Gantt 2027 - Utilidades</h1></header>
-<div class="bar0"><span><i style="background:rgba(142,162,191,.3)"></i>Folga dom+seg</span><span><i style="background:rgba(220,60,60,.45)"></i>Feriado</span><span>Manutenções ainda não lançadas</span>
+<div class="bar0"><span><i style="background:rgba(142,162,191,.3)"></i>Folga dom+seg</span><span><i style="background:rgba(220,60,60,.45)"></i>Feriado</span><span><i style="background:#37b24d"></i>Preventiva (1 container por dia)</span>
 <span class="r"><label>Zoom <input type="range" id="z" min="3" max="18" value="6"></label> <button class="x" id="x">Recolher tudo</button></span></div>
 <div class="wrap"><div class="g" id="g"></div></div>
 <div class="tip" id="t"></div>
@@ -41,6 +43,9 @@ const MES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto
 const N=64,A=[];for(let i=1;i<=N;i++)A.push("CNT"+String(i).padStart(3,"0")+" · Container "+String(i).padStart(2,"0"));
 let open=true;
 const di=s=>Math.round((Date.parse(s+"T00:00:00Z")-D0)/DAY),pad=n=>String(n).padStart(2,"0");
+const CNT=(()=>{const a=[];let t=Date.UTC(2027,6,13);while(a.length<N){const k=new Date(t).toISOString().slice(0,10),dw=new Date(t).getUTCDay();if(dw!=0&&dw!=1&&!HOL[k])a.push(k);t+=DAY}return a})();
+const fd=k=>pad(+k.slice(8))+"/"+k.slice(5,7);
+function pt(i,w){const x=di(CNT[i])*w;return '<div class="pt" data-t="Container '+pad(i+1)+' | Preventiva | '+fd(CNT[i])+'" style="left:'+x+'px;width:'+Math.max(w,4)+'px"></div>'+(w>=8?'<div class="lb" style="left:'+(x+w+4)+'px">'+fd(CNT[i])+'</div>':"")}
 function draw(){const w=+$("z").value,W=365*w;
 let h='<div class="row hd"><div class="nm">Grupo / Ativo</div><div class="tl" style="width:'+W+'px">';
 for(let m=0;m<12;m++){const a=di("2027-"+pad(m+1)+"-01"),b=m<11?di("2027-"+pad(m+2)+"-01"):365;h+='<div class="mo" style="left:'+a*w+'px;width:'+(b-a)*w+'px">'+MES[m]+'</div>'}
@@ -49,8 +54,8 @@ for(let i=4;i<365;i+=7){const dt=new Date(D0+i*DAY);h+='<div class="wk" style="l
 h+='</div></div><div class="bd"><div class="fl" style="width:'+W+'px">';
 for(let i=0;i<365;i++){const d=new Date(D0+i*DAY).getUTCDay();if(d==0||d==1)h+='<div class="fo" style="left:'+i*w+'px;width:'+w+'px"></div>'}
 Object.keys(HOL).forEach(k=>{h+='<div class="fe" data-t="'+HOL[k]+' ('+pad(+k.slice(8))+"/"+k.slice(5,7)+')" style="left:'+di(k)*w+'px;width:'+w+'px"></div>'});
-h+='</div><div class="row l" id="gr"><div class="nm"><span class="tg">'+(open?"▾":"▸")+'</span><span>Containers ('+N+')</span></div><div class="tl" style="width:'+W+'px"></div></div>';
-if(open)A.forEach(n=>{h+='<div class="row sub"><div class="nm">'+n+'</div><div class="tl" style="width:'+W+'px"></div></div>'});
+h+='</div><div class="row l" id="gr"><div class="nm"><span class="tg">'+(open?"▾":"▸")+'</span><span>Containers ('+N+')</span></div><div class="tl" style="width:'+W+'px">'+(open?"":CNT.map((_,i)=>pt(i,w)).join(""))+'</div></div>';
+if(open)A.forEach((n,i)=>{h+='<div class="row sub"><div class="nm">'+n+'</div><div class="tl" style="width:'+W+'px">'+pt(i,w)+'</div></div>'});
 h+='</div>';$("g").innerHTML=h;$("gr").onclick=tog}
 function tog(){open=!open;$("x").textContent=open?"Recolher tudo":"Expandir tudo";draw()}
 $("z").oninput=draw;$("x").onclick=tog;
