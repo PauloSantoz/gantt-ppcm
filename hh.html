@@ -3,6 +3,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:Segoe UI,Arial,sans-serif;background:#1c2738;color:#e6edf6;font-size:13px;overflow:hidden}
 header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;color:#fff;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}h1{margin:0;font-size:18px;letter-spacing:.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdf{flex:none;padding:7px 14px;min-height:34px;border:1px solid #22c7d6;background:#22c7d6;color:#0f1a2a;font-weight:700;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px}.pdf:hover{background:#4fd8e4}
 .wrap{flex:1;min-height:0;overflow:auto;background:#1c2738;padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left))}
 .sub{font-family:Consolas,'Courier New',monospace;color:#8ea2bf;font-size:11px;letter-spacing:.06em;margin-bottom:10px}
 #leg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -15,8 +16,10 @@ header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;colo
 @media (max-width:700px){header{padding:8px 12px}h1{font-size:15px}.wrap{padding-top:10px;padding-bottom:10px}}
 @media (max-width:500px){.sub{font-size:10px}.lg{font-size:11px;padding:6px 9px}.ax{font-size:9px}#tip{font-size:11px;min-width:150px}}
 @media (max-height:500px) and (orientation:landscape){header{padding:5px 12px}h1{font-size:14px}.bar0{display:none}.back{bottom:12px;width:34px;height:34px}.sub{margin-bottom:4px}#leg{margin-bottom:6px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{height:auto;overflow:visible;background:#fff;color:#111}body{display:block}header{background:#fff;border-bottom:2px solid #333;color:#111;padding:0 0 6px}.pdf,.back,.bar0,#tip{display:none!important}.wrap{overflow:visible;background:#fff;padding:8px 0}.sub{color:#444}#leg .lg{background:#fff;color:#111;border-color:#999}#box{background:#fff;border-color:#999;box-shadow:none}#sv svg{width:100%!important;height:auto!important}.ax{fill:#333}#sv line{stroke:#ddd}#sv line[y1][y2][stroke='#5b6e8a']{stroke:#555}}
 </style></head><body>
-<header><h1>HH - TESTE</h1></header>
+<header><h1>HH - TESTE</h1><button class='pdf' onclick='window.print()' title='Abre a impressão: escolha Salvar como PDF'>Gerar PDF</button></header>
 <div class='wrap'><div class='sub' style='color:#22c7d6;font-size:18px;font-weight:700;letter-spacing:.2em'>PAULO</div><div class='sub' id='sub'></div><div id='leg'></div><div id='box'><div id='sv'></div><div id='tip'></div></div></div>
 <div class='bar0'>PPCM - Controle de manutenção</div>
 <a class='back' href='index.html' title='Voltar à HOME' aria-label='Voltar à HOME'><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#0f1a2a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M19 12H5M12 5l-7 7 7 7'/></svg></a>
@@ -51,7 +54,7 @@ const sv=$('sv'),box=$('box'),W=Math.max(300,box.clientWidth-8);lw=box.clientWid
 const avail=innerHeight-box.getBoundingClientRect().top-(innerHeight<500?24:52),H=Math.round(Math.min(560,Math.max(avail,W<500?300:240)));
 const nar=W<500,l=nar?34:44,r=nar?8:12,t=16,b=W<1100?50:34,pw=W-l-r,ph=H-t-b,X=d=>l+(d-.5)*pw/DIAS,Y=v=>t+(1-v/YM)*ph;
 const st=W<420?4:W<620?3:W<900?2:1;
-let o=`<svg width='${W}' height='${H}'>`;
+let o=`<svg width='${W}' height='${H}' viewBox='0 0 ${W} ${H}'>`;
 for(let v=0;v<=50;v+=10)o+=`<line x1='${l}' x2='${W-r}' y1='${Y(v)}' y2='${Y(v)}' stroke='#33455f'/><text class='ax' x='${l-5}' y='${Y(v)+4}' text-anchor='end'>${v}%</text>`;
 for(let d=1;d<=DIAS;d++){const lb=pad(d)+'/'+MM,x=X(d);o+=`<line x1='${x}' x2='${x}' y1='${t}' y2='${H-b}' stroke='#2b3b54'/>`;if((d-1)%st)continue;o+=W<1100?`<text class='ax' transform='translate(${x+3},${H-b+8}) rotate(-60)' text-anchor='end'>${lb}</text>`:`<text class='ax' x='${x}' y='${H-b+14}' text-anchor='middle'>${lb}</text>`}
 o+=`<line x1='${l}' x2='${W-r}' y1='${H-b}' y2='${H-b}' stroke='#5b6e8a'/>`;
