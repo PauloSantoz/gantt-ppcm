@@ -8,8 +8,8 @@ header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;colo
 .top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .lg{display:flex;align-items:center;gap:6px;border:1px solid #33455f;background:#243247;border-radius:16px;padding:6px 11px;font-size:12px;color:#e6edf6;cursor:pointer;min-height:32px;font-family:inherit;white-space:nowrap}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .lg:hover{border-color:#22c7d6}.lg.sel{background:#22c7d6;color:#0f1a2a;border-color:#22c7d6;font-weight:700}
-.eq{background:#243247;border:1px solid #33455f;border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.eh{padding:10px 14px;border-bottom:1px solid #33455f;border-left:4px solid #22c7d6;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.eq{background:#243247;border:1px solid #33455f;border-left:6px solid #22c7d6;border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.eh{padding:10px 14px;border-bottom:1px solid #33455f;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
 .eh b{font-size:15px;color:#fff}.eh span{color:#9fb1cb;font-size:12px}
 table{border-collapse:collapse;width:100%;table-layout:fixed}
 th{font-family:Consolas,'Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8ea2bf;text-align:left;padding:7px 10px;background:#1f2c40}
@@ -106,7 +106,7 @@ let sel='*';
 function topo(){$('top').innerHTML="<button class='lg"+(sel=='*'?' sel':'')+"' data-i='*'>Todas ("+R.length+")</button>"+T.map(t=>"<button class='lg"+(sel==t.id?' sel':'')+"' data-i='"+t.id+"'><i style='background:"+t.c+"'></i>"+t.n+(t.id=='A'?'':' - '+t.s.split(' ')[0])+'</button>').join('');
 document.querySelectorAll('button.lg').forEach(b=>b.onclick=()=>{sel=b.dataset.i;topo();draw()})}
 function draw(){$('lista').innerHTML=T.filter(t=>sel=='*'||sel==t.id).map(t=>{const rs=R.filter(r=>r[0]==t.id);
-return "<div class='eq'><div class='eh' style='border-left-color:"+t.c+"'><b>"+t.n+(t.id=='A'?'':' - '+t.s)+"</b><span>"+(t.id=='A'?t.s+' - ':'Supervisor: '+t.s+' - ')+rs.length+" pessoas</span></div><table><colgroup><col class='c1'><col class='c2'><col class='c3'><col class='c4'><col class='c5'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Folga</th></tr></thead><tbody>"+
+return "<div class='eq' style='border-left-color:"+t.c+"'><div class='eh'><b>"+t.n+(t.id=='A'?'':' - '+t.s)+"</b><span>"+(t.id=='A'?t.s+' - ':'Supervisor: '+t.s+' - ')+rs.length+" pessoas</span></div><table><colgroup><col class='c1'><col class='c2'><col class='c3'><col class='c4'><col class='c5'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Folga</th></tr></thead><tbody>"+
 rs.map(r=>"<tr"+(r[6]?" class='sup'":'')+"><td class='n' data-l='Nome'>"+r[1]+"</td><td class='m' data-l='Matr.'>"+r[2]+"</td><td data-l='Função'>"+r[3]+"</td><td data-l='Horário'>"+H[r[4]]+"</td><td data-l='Folga'><span class='fg' style='background:"+F[r[5]][1]+"'>"+F[r[5]][0]+"</span></td></tr>").join('')+"</tbody></table></div>"}).join('')}
 topo();draw();
 </script></body></html>
