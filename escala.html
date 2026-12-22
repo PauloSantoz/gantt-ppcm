@@ -5,6 +5,20 @@ html{-webkit-text-size-adjust:100%}html,body{height:100%}body{margin:0;display:f
 header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;color:#fff;flex:none}h1{margin:0;font-size:18px;letter-spacing:.5px}
 .wrap{flex:1;min-height:0;overflow:auto;padding:14px 16px 70px}
 .sub{font-family:Consolas,'Courier New',monospace;color:#8ea2bf;font-size:11px;letter-spacing:.06em;margin-bottom:10px}
+.cal{background:#243247;border:1px solid #33455f;border-radius:10px;padding:10px;width:100%;max-width:340px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.ch b{font-family:Consolas,'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:#fff}
+.ar{width:34px;height:34px;border-radius:50%;border:1px solid #33455f;background:#1f2c40;color:#e6edf6;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ar:hover{border-color:#22c7d6}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cw{font-family:Consolas,'Courier New',monospace;font-size:10px;font-weight:700;text-align:center;color:#8ea2bf;padding:2px 0}
+.cd{height:34px;border-radius:6px;border:1px solid transparent;background:#2e405b;color:#e6edf6;font-size:13px;cursor:pointer;padding:0;font-family:inherit}
+.cd:hover{border-color:#22c7d6}
+.cd.hoje{border-color:#f5b800}
+.cd.sel{background:#22c7d6;color:#0f1a2a;font-weight:700;border-color:#22c7d6}
+.cd.vz{background:transparent;cursor:default;border-color:transparent}
+.info{font-size:12px;color:#9fb1cb;margin:0 0 12px;min-height:16px}
+.info b{color:#fff}.info a{color:#22c7d6;cursor:pointer;margin-left:6px;text-decoration:underline}
 .top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .lg{display:flex;align-items:center;gap:6px;border:1px solid #33455f;background:#243247;border-radius:16px;padding:6px 11px;font-size:12px;color:#e6edf6;cursor:pointer;min-height:32px;font-family:inherit;white-space:nowrap}.lg i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
 .lg:hover{border-color:#22c7d6}.lg.sel{background:#22c7d6;color:#0f1a2a;border-color:#22c7d6;font-weight:700}
@@ -17,6 +31,7 @@ td{padding:7px 10px;border-top:1px solid #2c3b54;vertical-align:top;overflow-wra
 col.c1{width:26%}col.c2{width:9%}col.c3{width:19%}col.c4{width:30%}col.c5{width:16%}
 td.m{font-family:Consolas,'Courier New',monospace;white-space:nowrap}
 tr.sup td{background:#2b3c55;font-weight:700;color:#fff}
+tr.off{opacity:.28;filter:grayscale(1)}
 .fg{display:inline-block;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700;color:#0f1a2a}
 .bar0{flex:none;padding:6px 16px calc(6px + env(safe-area-inset-bottom));background:#162030;border-top:1px solid #2c3b54;font-family:Consolas,'Courier New',monospace;font-size:11px;letter-spacing:.06em;color:#8ea2bf}
 .back{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;background:#22c7d6;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.45);z-index:50;text-decoration:none}
@@ -26,11 +41,13 @@ td{border:0;padding:2px 0;display:flex;gap:8px;align-items:baseline;background:t
 td:before{content:attr(data-l);flex:none;width:68px;color:#8ea2bf;font-family:Consolas,'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 td.n{font-size:14px;font-weight:700;color:#fff}
 tr.sup{background:#2b3c55}}
-@media (max-width:700px){header{padding:8px 12px}h1{font-size:15px}.wrap{padding:10px 10px 70px}.lg{font-size:11px;padding:5px 9px}}
+@media (max-width:700px){header{padding:8px 12px}h1{font-size:15px}.wrap{padding:10px 10px 70px}.lg{font-size:11px;padding:5px 9px}.cal{max-width:none}}
 </style></head><body>
 <header><h1>Escala de turnos</h1></header>
 <div class='wrap'>
 <div class='sub'>Equipes de manutenção - fonte: BD Escala (Notion PPCM)</div>
+<div class='cal' id='cal'></div>
+<div class='info' id='info'></div>
 <div class='top' id='top'></div>
 <div id='lista'></div>
 </div>
@@ -40,6 +57,8 @@ tr.sup{background:#2b3c55}}
 const $=id=>document.getElementById(id);
 const H={a:'8h às 17h24m, intervalo 1h',b:'7h06m às 17h, intervalo 1h30m',c:'16h às 1h24m, intervalo 1h',d:'14h36 às 00h',e:'22h36 às 08h, intervalo 1h'};
 const F={s:['Sábado e Domingo','#6ea8fe'],m:['Domingo e Segunda','#ffb066'],x:['Sexta e Sábado','#f5d547']};
+const FD={s:[0,6],m:[0,1],x:[5,6]};
+const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],DS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const T=[
 {id:'C',n:'Matutino',s:'Caio Augusto Chinchilha Alves',c:'#22c7d6'},
 {id:'I',n:'Matutino',s:'Igor Rossito Gomes',c:'#22c7d6'},
@@ -102,11 +121,25 @@ const R=[
 ['A','RAPHAEL PEREIRA RODRIGUES','002209','TECNIC AUTOMACAO II','b','s'],
 ['A','RENAN SILVA DE OLIVEIRA','002599','PPCM','b','s'],
 ['A','RODRIGO JOSE CUNHA DA SILVA','000264','ANALIS MANUTENC III','b','s']];
-let sel='*';
+let sel='*',selD=null;const hj=new Date();let cm=new Date(hj.getFullYear(),hj.getMonth(),1);
+const off=r=>selD&&FD[r[5]].includes(selD.getDay());
+const fd=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+const SV="<svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'>";
+function cal(){const y=cm.getFullYear(),m=cm.getMonth(),ini=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+let h="<div class='ch'><button class='ar' id='pv' aria-label='Mês anterior'>"+SV+"<path d='M15 18l-6-6 6-6'/></svg></button><b>"+MES[m]+' '+y+"</b><button class='ar' id='nx' aria-label='Próximo mês'>"+SV+"<path d='M9 18l6-6-6-6'/></svg></button></div><div class='cg'>"+['D','S','T','Q','Q','S','S'].map(s=>"<div class='cw'>"+s+"</div>").join('');
+for(let i=0;i<ini;i++)h+="<div class='cd vz'></div>";
+for(let d=1;d<=n;d++){const x=new Date(y,m,d),isH=x.toDateString()==hj.toDateString(),isS=selD&&x.toDateString()==selD.toDateString();
+h+="<button class='cd"+(isH?' hoje':'')+(isS?' sel':'')+"' data-d='"+d+"'>"+d+'</button>'}
+$('cal').innerHTML=h+'</div>';
+$('pv').onclick=()=>{cm=new Date(y,m-1,1);cal()};$('nx').onclick=()=>{cm=new Date(y,m+1,1);cal()};
+document.querySelectorAll('button.cd').forEach(b=>b.onclick=()=>{const x=new Date(y,m,+b.dataset.d);selD=(selD&&x.toDateString()==selD.toDateString())?null:x;cal();draw()});
+const k=selD?R.filter(off).length:0;
+$('info').innerHTML=selD?"Dia selecionado: <b>"+DS[selD.getDay()]+', '+fd(selD)+"</b> - "+k+" de "+R.length+" de folga (apagados)<a id='lp'>limpar</a>":'Clique em um dia para apagar quem está de folga.';
+if(selD)$('lp').onclick=()=>{selD=null;cal();draw()}}
 function topo(){$('top').innerHTML="<button class='lg"+(sel=='*'?' sel':'')+"' data-i='*'>Todas ("+R.length+")</button>"+T.map(t=>"<button class='lg"+(sel==t.id?' sel':'')+"' data-i='"+t.id+"'><i style='background:"+t.c+"'></i>"+t.n+(t.id=='A'?'':' - '+t.s.split(' ')[0])+'</button>').join('');
 document.querySelectorAll('button.lg').forEach(b=>b.onclick=()=>{sel=b.dataset.i;topo();draw()})}
-function draw(){$('lista').innerHTML=T.filter(t=>sel=='*'||sel==t.id).map(t=>{const rs=R.filter(r=>r[0]==t.id);
-return "<div class='eq' style='border-left-color:"+t.c+"'><div class='eh'><b>"+t.n+(t.id=='A'?'':' - '+t.s)+"</b><span>"+(t.id=='A'?t.s+' - ':'Supervisor: '+t.s+' - ')+rs.length+" pessoas</span></div><table><colgroup><col class='c1'><col class='c2'><col class='c3'><col class='c4'><col class='c5'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Folga</th></tr></thead><tbody>"+
-rs.map(r=>"<tr"+(r[6]?" class='sup'":'')+"><td class='n' data-l='Nome'>"+r[1]+"</td><td class='m' data-l='Matr.'>"+r[2]+"</td><td data-l='Função'>"+r[3]+"</td><td data-l='Horário'>"+H[r[4]]+"</td><td data-l='Folga'><span class='fg' style='background:"+F[r[5]][1]+"'>"+F[r[5]][0]+"</span></td></tr>").join('')+"</tbody></table></div>"}).join('')}
-topo();draw();
+function draw(){$('lista').innerHTML=T.filter(t=>sel=='*'||sel==t.id).map(t=>{const rs=R.filter(r=>r[0]==t.id),k=selD?rs.filter(off).length:0;
+return "<div class='eq' style='border-left-color:"+t.c+"'><div class='eh'><b>"+t.n+(t.id=='A'?'':' - '+t.s)+"</b><span>"+(t.id=='A'?t.s+' - ':'Supervisor: '+t.s+' - ')+rs.length+" pessoas"+(selD?' ('+(rs.length-k)+' trabalham, '+k+' de folga)':'')+"</span></div><table><colgroup><col class='c1'><col class='c2'><col class='c3'><col class='c4'><col class='c5'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Folga</th></tr></thead><tbody>"+
+rs.map(r=>"<tr class='"+(r[6]?'sup':'')+(off(r)?' off':'')+"'><td class='n' data-l='Nome'>"+r[1]+"</td><td class='m' data-l='Matr.'>"+r[2]+"</td><td data-l='Função'>"+r[3]+"</td><td data-l='Horário'>"+H[r[4]]+"</td><td data-l='Folga'><span class='fg' style='background:"+F[r[5]][1]+"'>"+F[r[5]][0]+"</span></td></tr>").join('')+"</tbody></table></div>"}).join('')}
+cal();topo();draw();
 </script></body></html>
