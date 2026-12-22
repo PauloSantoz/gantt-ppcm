@@ -2,13 +2,13 @@
 <style>
 :root{--nm:250px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:Segoe UI,Arial,sans-serif;background:#1c2738;color:#e6edf6;font-size:13px;overflow:hidden}
-header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}h1{margin:0;font-size:18px;letter-spacing:.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar0{flex:none;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;padding:8px 16px;background:#162030;border-bottom:1px solid #2c3b54;font-size:12px;color:#c3cfe0}
+html{-webkit-text-size-adjust:100%}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:Segoe UI,Arial,sans-serif;background:#1c2738;color:#e6edf6;font-size:13px;overflow:hidden}
+header{padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:#162030;border-bottom:1px solid #2c3b54;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px}h1{margin:0;font-size:18px;letter-spacing:.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar0{flex:none;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));background:#162030;border-bottom:1px solid #2c3b54;font-size:12px;color:#c3cfe0}
 .bar0 i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:5px;vertical-align:middle}
 .bar0 .r{margin-left:auto;display:flex;align-items:center;gap:8px}.bar0 input{width:110px;accent-color:#22c7d6}
 button.x{padding:6px 12px;min-height:32px;border:1px solid #33455f;background:#243247;color:#e6edf6;border-radius:6px;cursor:pointer;font-family:inherit}button.x:hover{border-color:#22c7d6}
-.wrap{flex:1;min-height:0;overflow:auto;background:#1c2738;-webkit-overflow-scrolling:touch}.g{min-width:max-content}
+.wrap{flex:1;min-height:0;overflow:auto;background:#1c2738;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom)}.g{min-width:max-content}
 .row{display:flex;height:34px;border-bottom:1px solid #2c3b54}.row.l{height:36px;background:#243247}.row.hd,.row.hd2{height:28px;border-bottom:0}
 .hd{position:sticky;top:0;z-index:6;background:#162030}.hd2{position:sticky;top:28px;z-index:6;background:#162030}
 .nm{position:sticky;left:0;z-index:4;width:var(--nm);min-width:var(--nm);background:#1c2738;border-right:1px solid #33455f;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -27,8 +27,9 @@ button.x{padding:6px 12px;min-height:32px;border:1px solid #33455f;background:#2
 .pt{position:absolute;top:50%;height:16px;margin-top:-8px;background:#37b24d;border-radius:3px;z-index:3;cursor:pointer}
 .lb{position:absolute;top:50%;margin-top:-7px;font-size:11px;color:#37b24d;z-index:3;white-space:nowrap;pointer-events:none}
 .tip{position:fixed;display:none;background:#162030;border:1px solid #22c7d6;color:#e6edf6;padding:7px 10px;border-radius:6px;font-size:12px;pointer-events:none;z-index:20;max-width:80vw}
-.back{position:fixed;right:14px;bottom:14px;width:40px;height:40px;border-radius:50%;background:#22c7d6;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.45);z-index:50;text-decoration:none}
-@media (max-width:700px){:root{--nm:130px}header{padding:8px 12px}h1{font-size:15px}.bar0{padding:6px 10px}.bar0 .r{width:100%;justify-content:space-between;margin-left:0}.bar0 input{flex:1;width:auto}.row.sub .nm{padding-left:14px}}
+.back{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;background:#22c7d6;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.45);z-index:50;text-decoration:none}
+@media (max-width:700px){:root{--nm:130px}header{padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}h1{font-size:15px}.bar0{padding:6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}.bar0 .r{width:100%;justify-content:space-between;margin-left:0}.bar0 input{flex:1;width:auto}.row.sub .nm{padding-left:14px}}
+@media (max-height:500px) and (orientation:landscape){header{padding-top:5px;padding-bottom:5px}h1{font-size:14px}.back{width:34px;height:34px}}
 </style></head><body>
 <header><h1>Gantt 2027 - Utilidades</h1></header>
 <div class="bar0"><span><i style="background:rgba(142,162,191,.3)"></i>Folga dom+seg</span><span><i style="background:rgba(220,60,60,.45)"></i>Feriado</span><span><i style="background:#37b24d"></i>Preventiva (1 container por dia)</span>
