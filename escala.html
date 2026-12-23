@@ -3,6 +3,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}html,body{height:100%}body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;font-family:Segoe UI,Arial,sans-serif;background:#1c2738;color:#e6edf6;font-size:13px;overflow:hidden}
 header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;color:#fff;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px}h1{margin:0;font-size:18px;letter-spacing:.5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{display:flex;gap:8px;flex:none}
 .pdfb{flex:none;border:1px solid #22c7d6;background:#22c7d6;color:#0f1a2a;font-weight:700;font-size:12px;border-radius:8px;padding:8px 14px;cursor:pointer;font-family:inherit;min-height:34px}.pdfb:hover{background:#4ddbe8}
 .wrap{flex:1;min-height:0;overflow:auto;padding:14px 16px 70px}
 .sub{font-family:Consolas,'Courier New',monospace;color:#8ea2bf;font-size:11px;letter-spacing:.06em;margin-bottom:10px}
@@ -53,7 +54,7 @@ tr.off{opacity:.28;filter:grayscale(1)}
 .eq td:before{content:attr(data-l);flex:none;width:78px;color:#8ea2bf;font-family:Consolas,'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .eq td.n{font-size:14px;font-weight:700;color:#fff}
 .eq tr.sup{background:#2b3c55}}
-@media (max-width:700px){header{padding:8px 12px}h1{font-size:15px}.wrap{padding:10px 10px 70px}.lg{font-size:11px;padding:5px 9px}.cal{max-width:none}.cards{grid-template-columns:1fr 1fr;min-width:0;width:100%}.pdfb{padding:7px 10px}}
+@media (max-width:700px){header{padding:8px 12px}h1{font-size:15px}.wrap{padding:10px 10px 70px}.lg{font-size:11px;padding:5px 9px}.cal{max-width:none}.cards{grid-template-columns:1fr 1fr;min-width:0;width:100%}.hb{gap:6px}.pdfb{padding:7px 9px;font-size:11px}}
 @media print{@page{size:A4 landscape;margin:10mm}
 html,body{height:auto!important;overflow:visible!important;display:block!important;background:#fff!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header,.wrap,.bar0,.back{display:none!important}
@@ -69,7 +70,7 @@ header,.wrap,.bar0,.back{display:none!important}
 .pt tr.s td{font-weight:700;background:#eef2f7}
 }
 </style></head><body>
-<header><h1>Escala de turnos</h1><button class='pdfb' id='pdfb' type='button'>Gerar .PDF</button></header>
+<header><h1>Escala de turnos</h1><div class='hb'><button class='pdfb' id='xlb' type='button'>Gerar Excel</button><button class='pdfb' id='pdfb' type='button'>Gerar .PDF</button></div></header>
 <div class='wrap'>
 <div class='sub'>Equipes de manutenção - fonte: BD Escala (Notion PPCM)</div>
 <div class='topo'><div class='cal' id='cal'></div><div class='cards' id='cards'></div></div>
@@ -181,6 +182,36 @@ document.querySelectorAll('button.lg').forEach(b=>b.onclick=()=>{sel=b.dataset.i
 function draw(){cards();$('lista').innerHTML=T.filter(t=>sel=='*'||sel==t.id).map(t=>{const rs=R.filter(r=>r[0]==t.id),k=selD?rs.filter(off).length:0;
 return "<div class='eq' style='border-left-color:"+t.c+"'><div class='eh'><b>"+t.n+(t.id=='A'?'':' - '+t.s)+"</b><span>"+(t.id=='A'?t.s+' - ':'Supervisor: '+t.s+' - ')+rs.length+" pessoas"+(selD?' ('+(rs.length-k)+' trabalham, '+k+' de folga)':'')+"</span></div><table><colgroup><col class='c1'><col class='c2'><col class='c3'><col class='c4'><col class='c5'><col class='c6'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Calendário</th><th>Folga</th></tr></thead><tbody>"+
 rs.map(r=>"<tr class='"+(r[6]?'sup':'')+(off(r)?' off':'')+"'><td class='n' data-l='Nome'>"+r[1]+"</td><td class='m' data-l='Matr.'>"+r[2]+"</td><td data-l='Função'>"+r[3]+"</td><td data-l='Horário'>"+H[r[4]]+"</td><td data-l='Calendário'><span class='cb' style='background:"+CC[cl(r)]+"'>"+cl(r)+"</span></td><td data-l='Folga'><span class='fg' style='background:"+F[r[5]][1]+"'>"+F[r[5]][0]+"</span></td></tr>").join('')+"</tbody></table></div>"}).join('')}
+const EN={a:480,b:426,c:960,e:1356},DUR={a:60,b:90,c:60,d:60,e:60};
+const hm=m=>{m=((m%1440)+1440)%1440;return p2(Math.floor(m/60))+'h'+p2(m%60)};
+function iv(r){const k=r[4],d=DUR[k],f=e=>hm(e+240)+' às '+hm(e+240+d);
+if(k=='d')return 'Domingo '+f(876)+'; segunda a quinta '+f(960);
+return f(EN[k])}
+function crc(b){let c,t=crc.t;if(!t){t=crc.t=[];for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zip(files){const en=new TextEncoder(),parts=[],cd=[];let off=0;
+const u16=v=>[v&255,v>>8&255],u32=v=>[v&255,v>>8&255,v>>16&255,v>>24&255];
+files.forEach(f=>{const nm=en.encode(f[0]),d=en.encode(f[1]),c=crc(d);
+const lh=[0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0)];
+parts.push(new Uint8Array(lh),nm,d);
+cd.push([new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nm]);
+off+=lh.length+nm.length+d.length});
+let cs=0;cd.forEach(x=>{parts.push(x[0],x[1]);cs+=x[0].length+x[1].length});
+parts.push(new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0]));
+return new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rows=[['COLABORADOR','CALENDARIO','INTERVALO','FOLGAS']].concat(R.map(r=>[r[1],cl(r),iv(r),F[r[5]][0]]));
+const sd=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>'<c r="'+'ABCD'[j]+(i+1)+'" t="inlineStr"'+(i==0?' s="1"':'')+'><is><t>'+esc(v)+'</t></is></c>').join('')+'</row>').join('');
+const sheet=X+'<worksheet '+NS+'><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="42" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/><col min="3" max="3" width="52" customWidth="1"/><col min="4" max="4" width="22" customWidth="1"/></cols><sheetData>'+sd+'</sheetData></worksheet>';
+const styles=X+'<styleSheet '+NS+'><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A5F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+const R1='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+return zip([
+['[Content_Types].xml',X+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+['_rels/.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R1+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+['xl/workbook.xml',X+'<workbook '+NS+' xmlns:r="'+R1+'"><sheets><sheet name="Calendarios" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+['xl/_rels/workbook.xml.rels',X+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+R1+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R1+'/styles" Target="styles.xml"/></Relationships>'],
+['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sheet]])}
+$('xlb').onclick=()=>{const n=new Date(),a=document.createElement('a');a.href=URL.createObjectURL(xlsx());a.download='Escala de turnos '+n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate())+'.xlsx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
 const T0=document.title;
 function pdf(){const n=new Date();
 let h="<h1>Escala de turnos - Equipes de manutenção</h1><div class='pm'>PPCM - Controle de manutenção | Fonte: BD Escala (Notion PPCM) | Gerado em "+fd(n)+' '+p2(n.getHours())+':'+p2(n.getMinutes())+' | '+R.length+" pessoas em "+T.length+" equipes</div>";
