@@ -38,18 +38,19 @@ header{padding:10px 16px;background:#162030;border-bottom:1px solid #2c3b54;colo
 table{border-collapse:collapse;width:100%;table-layout:fixed}
 th{font-family:Consolas,'Courier New',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8ea2bf;text-align:left;padding:7px 10px;background:#1f2c40}
 td{padding:7px 10px;border-top:1px solid #2c3b54;vertical-align:top;overflow-wrap:anywhere}
-col.c1{width:26%}col.c2{width:9%}col.c3{width:19%}col.c4{width:30%}col.c5{width:16%}
+col.c1{width:24%}col.c2{width:8%}col.c3{width:17%}col.c4{width:25%}col.c5{width:10%}col.c6{width:16%}
 td.m{font-family:Consolas,'Courier New',monospace;white-space:nowrap}
 tr.sup td{background:#2b3c55;font-weight:700;color:#fff}
 tr.off{opacity:.28;filter:grayscale(1)}
 .fg{display:inline-block;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700;color:#0f1a2a}
+.cb{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;color:#0f1a2a;font-family:Consolas,'Courier New',monospace;white-space:nowrap}
 .bar0{flex:none;padding:6px 16px calc(6px + env(safe-area-inset-bottom));background:#162030;border-top:1px solid #2c3b54;font-family:Consolas,'Courier New',monospace;font-size:11px;letter-spacing:.06em;color:#8ea2bf}
 .back{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(44px + env(safe-area-inset-bottom));width:40px;height:40px;border-radius:50%;background:#22c7d6;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.45);z-index:50;text-decoration:none}
 #pdf{display:none}
 @media (max-width:820px){.eq table,.eq tbody,.eq tr,.eq td{display:block;width:100%}.eq thead{display:none}
 .eq tr{padding:9px 12px;border-top:1px solid #2c3b54}.eq tr:first-child{border-top:0}
 .eq td{border:0;padding:2px 0;display:flex;gap:8px;align-items:baseline;background:transparent!important}
-.eq td:before{content:attr(data-l);flex:none;width:68px;color:#8ea2bf;font-family:Consolas,'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.eq td:before{content:attr(data-l);flex:none;width:78px;color:#8ea2bf;font-family:Consolas,'Courier New',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
 .eq td.n{font-size:14px;font-weight:700;color:#fff}
 .eq tr.sup{background:#2b3c55}}
 @media (max-width:700px){header{padding:8px 12px}h1{font-size:15px}.wrap{padding:10px 10px 70px}.lg{font-size:11px;padding:5px 9px}.cal{max-width:none}.cards{grid-template-columns:1fr 1fr;min-width:0;width:100%}.pdfb{padding:7px 10px}}
@@ -85,6 +86,9 @@ const HN=8.4;
 const H={a:'8h às 17h24m, intervalo 1h',b:'7h06m às 17h, intervalo 1h30m',c:'16h às 1h24m, intervalo 1h',d:'Domingo 14h36 às 24h; segunda a quinta 16h às 1h24m, intervalo 1h',e:'22h36 às 08h, intervalo 1h'};
 const F={s:['Sábado e Domingo','#6ea8fe'],m:['Domingo e Segunda','#ffb066'],x:['Sexta e Sábado','#f5d547']};
 const FD={s:[0,6],m:[0,1],x:[5,6]};
+const CAL={as:'Mat 01',am:'Mat 02',bs:'Adm 01',cs:'Vesp 01',dx:'Vesp 02',es:'Not 01'};
+const CC={'Mat 01':'#8fe3ec','Mat 02':'#b9e88f','Vesp 01':'#ffc58a','Vesp 02':'#ff9f85','Not 01':'#cdb3f2','Adm 01':'#9fdca9'};
+const cl=r=>CAL[r[4]+r[5]];
 const MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],DS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const T=[
 {id:'C',n:'Matutino',s:'Caio Augusto Chinchilha Alves',c:'#22c7d6'},
@@ -175,14 +179,14 @@ document.querySelectorAll('.cc[data-i]').forEach(c=>c.onclick=()=>{sel=sel==c.da
 function topo(){$('top').innerHTML="<button class='lg"+(sel=='*'?' sel':'')+"' data-i='*'>Todas ("+R.length+")</button>"+T.map(t=>"<button class='lg"+(sel==t.id?' sel':'')+"' data-i='"+t.id+"'><i style='background:"+t.c+"'></i>"+t.n+(t.id=='A'?'':' - '+t.s.split(' ')[0])+'</button>').join('');
 document.querySelectorAll('button.lg').forEach(b=>b.onclick=()=>{sel=b.dataset.i;topo();draw()})}
 function draw(){cards();$('lista').innerHTML=T.filter(t=>sel=='*'||sel==t.id).map(t=>{const rs=R.filter(r=>r[0]==t.id),k=selD?rs.filter(off).length:0;
-return "<div class='eq' style='border-left-color:"+t.c+"'><div class='eh'><b>"+t.n+(t.id=='A'?'':' - '+t.s)+"</b><span>"+(t.id=='A'?t.s+' - ':'Supervisor: '+t.s+' - ')+rs.length+" pessoas"+(selD?' ('+(rs.length-k)+' trabalham, '+k+' de folga)':'')+"</span></div><table><colgroup><col class='c1'><col class='c2'><col class='c3'><col class='c4'><col class='c5'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Folga</th></tr></thead><tbody>"+
-rs.map(r=>"<tr class='"+(r[6]?'sup':'')+(off(r)?' off':'')+"'><td class='n' data-l='Nome'>"+r[1]+"</td><td class='m' data-l='Matr.'>"+r[2]+"</td><td data-l='Função'>"+r[3]+"</td><td data-l='Horário'>"+H[r[4]]+"</td><td data-l='Folga'><span class='fg' style='background:"+F[r[5]][1]+"'>"+F[r[5]][0]+"</span></td></tr>").join('')+"</tbody></table></div>"}).join('')}
+return "<div class='eq' style='border-left-color:"+t.c+"'><div class='eh'><b>"+t.n+(t.id=='A'?'':' - '+t.s)+"</b><span>"+(t.id=='A'?t.s+' - ':'Supervisor: '+t.s+' - ')+rs.length+" pessoas"+(selD?' ('+(rs.length-k)+' trabalham, '+k+' de folga)':'')+"</span></div><table><colgroup><col class='c1'><col class='c2'><col class='c3'><col class='c4'><col class='c5'><col class='c6'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Calendário</th><th>Folga</th></tr></thead><tbody>"+
+rs.map(r=>"<tr class='"+(r[6]?'sup':'')+(off(r)?' off':'')+"'><td class='n' data-l='Nome'>"+r[1]+"</td><td class='m' data-l='Matr.'>"+r[2]+"</td><td data-l='Função'>"+r[3]+"</td><td data-l='Horário'>"+H[r[4]]+"</td><td data-l='Calendário'><span class='cb' style='background:"+CC[cl(r)]+"'>"+cl(r)+"</span></td><td data-l='Folga'><span class='fg' style='background:"+F[r[5]][1]+"'>"+F[r[5]][0]+"</span></td></tr>").join('')+"</tbody></table></div>"}).join('')}
 const T0=document.title;
 function pdf(){const n=new Date();
 let h="<h1>Escala de turnos - Equipes de manutenção</h1><div class='pm'>PPCM - Controle de manutenção | Fonte: BD Escala (Notion PPCM) | Gerado em "+fd(n)+' '+p2(n.getHours())+':'+p2(n.getMinutes())+' | '+R.length+" pessoas em "+T.length+" equipes</div>";
 T.forEach(t=>{const rs=R.filter(r=>r[0]==t.id);
-h+="<div class='pteam' style='--c:"+t.c+"'><h2>"+t.n+(t.id=='A'?'':' - '+t.s)+"<span>"+(t.id=='A'?t.s:'Supervisor: '+t.s)+' | '+rs.length+" pessoas</span></h2><table class='pt'><colgroup><col style='width:27%'><col style='width:8%'><col style='width:18%'><col style='width:30%'><col style='width:17%'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Folga</th></tr></thead><tbody>"+
-rs.map(r=>"<tr"+(r[6]?" class='s'":'')+"><td>"+r[1]+(r[6]?' (supervisor)':'')+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+H[r[4]]+"</td><td>"+F[r[5]][0]+"</td></tr>").join('')+"</tbody></table></div>"});
+h+="<div class='pteam' style='--c:"+t.c+"'><h2>"+t.n+(t.id=='A'?'':' - '+t.s)+"<span>"+(t.id=='A'?t.s:'Supervisor: '+t.s)+' | '+rs.length+" pessoas</span></h2><table class='pt'><colgroup><col style='width:25%'><col style='width:8%'><col style='width:17%'><col style='width:26%'><col style='width:9%'><col style='width:15%'></colgroup><thead><tr><th>Colaborador</th><th>Matrícula</th><th>Função</th><th>Horário</th><th>Calendário</th><th>Folga</th></tr></thead><tbody>"+
+rs.map(r=>"<tr"+(r[6]?" class='s'":'')+"><td>"+r[1]+(r[6]?' (supervisor)':'')+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+H[r[4]]+"</td><td>"+cl(r)+"</td><td>"+F[r[5]][0]+"</td></tr>").join('')+"</tbody></table></div>"});
 $('pdf').innerHTML=h;document.title='Escala de turnos '+n.getFullYear()+'-'+p2(n.getMonth()+1)+'-'+p2(n.getDate());
 setTimeout(()=>window.print(),150)}
 window.addEventListener('afterprint',()=>{$('pdf').innerHTML='';document.title=T0});
