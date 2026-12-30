@@ -85,6 +85,7 @@ header,.wrap,.bar0,.back{display:none!important}
 const $=id=>document.getElementById(id);
 const HN=8.4;
 const H={a:'8h às 17h24m, intervalo 1h',b:'7h06m às 17h, intervalo 1h30m',c:'16h às 1h24m, intervalo 1h',d:'Domingo 14h36 às 24h; segunda a quinta 16h às 1h24m, intervalo 1h',e:'22h36 às 08h, intervalo 1h'};
+const HS=k=>H[k].split(', intervalo')[0];
 const F={s:['Sábado e Domingo','#6ea8fe'],m:['Domingo e Segunda','#ffb066'],x:['Sexta e Sábado','#f5d547']};
 const FD={s:[0,6],m:[0,1],x:[5,6]};
 const CAL={as:'Mat 01',am:'Mat 02',bs:'Adm 01',cs:'Vesp 01',dx:'Vesp 02',es:'Not 01'};
@@ -200,9 +201,9 @@ parts.push(new Uint8Array([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(fil
 return new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 function xlsx(){const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const rows=[['COLABORADOR','CALENDARIO','INTERVALO','FOLGAS']].concat(R.map(r=>[r[1],cl(r),iv(r),F[r[5]][0]]));
-const sd=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>'<c r="'+'ABCD'[j]+(i+1)+'" t="inlineStr"'+(i==0?' s="1"':'')+'><is><t>'+esc(v)+'</t></is></c>').join('')+'</row>').join('');
-const sheet=X+'<worksheet '+NS+'><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="42" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/><col min="3" max="3" width="52" customWidth="1"/><col min="4" max="4" width="22" customWidth="1"/></cols><sheetData>'+sd+'</sheetData></worksheet>';
+const rows=[['COLABORADOR','CALENDARIO','ENTRADA E SAIDA','INTERVALO','FOLGAS']].concat(R.map(r=>[r[1],cl(r),HS(r[4]),iv(r),F[r[5]][0]]));
+const sd=rows.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>'<c r="'+'ABCDE'[j]+(i+1)+'" t="inlineStr"'+(i==0?' s="1"':'')+'><is><t>'+esc(v)+'</t></is></c>').join('')+'</row>').join('');
+const sheet=X+'<worksheet '+NS+'><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="42" customWidth="1"/><col min="2" max="2" width="14" customWidth="1"/><col min="3" max="3" width="54" customWidth="1"/><col min="4" max="4" width="52" customWidth="1"/><col min="5" max="5" width="22" customWidth="1"/></cols><sheetData>'+sd+'</sheetData></worksheet>';
 const styles=X+'<styleSheet '+NS+'><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A5F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
 const R1='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 return zip([
